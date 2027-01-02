@@ -1,0 +1,168 @@
+// Evidence-based Danish architectural dating traits (10 traits, 28 stages)
+// and spot-trait catalog for Træk -> Lær & Øv.
+// Contains zero district, street, coordinate, or architect names.
+
+export const TRAIT_ORDER = Object.freeze([
+  'sokkel',
+  'kvaderpuds',
+  'murflade',
+  'baand',
+  'vinduer',
+  'karnap',
+  'altan',
+  'taarn',
+  'taget',
+  'skala',
+]);
+
+export const TRAITS = Object.freeze({
+  sokkel: {
+    id: 'sokkel',
+    name: 'Sokkel',
+    defaultStage: 1,
+    quizPrompt: 'Hvilken sokkeltype ser du?',
+    plain: 'Husets fod mod fortovet skifter fra tilhuggede granitblokke eller puds til ét ubrudt stykke støbt beton.',
+    why: 'I hele 1800-tallet krævede fugt og tøsalt fra fortovet en hård, tilhugget sokkel i granit eller svær puds under murværket. Fra slutningen af 1890’erne slog cement og beton først igennem i kældre og fundamenter, og fra omkring 1920 gjorde billigere armeret støbebeton det muligt at støbe soklen i ét glat, fugefrit bånd. Skiftet faldt sammen med nyklassicismen og funktionalismen, hvor den enkle betonsokkel gav facaden en stram, vandtæt afslutning mod gaden.',
+    stages: [
+      { label: 'Granit & puds', range: [1850, 1915], note: 'Store tilhuggede granitblokke med synlige fuger eller kraftig pudset fod.' },
+      { label: 'Støbt beton', range: [1925, 1950], note: 'Ét sammenhængende, glat støbt gråt bånd uden fuger — ofte med små kældervinduer direkte i betonen.' },
+    ],
+  },
+  kvaderpuds: {
+    id: 'kvaderpuds',
+    name: 'Kvaderpuds',
+    defaultStage: 0,
+    plain: 'Puds skåret med dybe, lige furer, så stueetagen ligner store tilhuggede stenblokke.',
+    trap: 'Fælde: Ombyggede butiksfacader i stueetagen har ofte fjernet kvaderpudsen — tjek nabofagene og overgangen under 1. sal.',
+    why: 'Kvaderpuds gjorde det muligt at give almindelige etagehuse samme palætyngde som tilhugget sandsten til en brøkdel af prisen. Efter 1860 gjorde industrielt fremstillet Portland-cement pudsen hård og vejrbestandig nok til dybe, skarpe refendfuger. Motivet dækkede typisk høj kælder og stueetage — halvanden etage op — så bygningen fik en tung base under de lettere øvre etager.',
+    stages: [
+      { label: 'Kvaderpuds', range: [1886, 1904], note: null },
+    ],
+  },
+  murflade: {
+    id: 'murflade',
+    name: 'Murflade',
+    defaultStage: 1,
+    quizPrompt: 'Hvilken murflade ser du?',
+    plain: 'Selve muren skifter fra kalket puds til rød blank mur og senere lys gul mursten eller hvid puds.',
+    why: 'I 1850’erne var murstenene ofte ujævne og blødt brændte, så hele facaden blev pudset og kalket for at skjule stenene og beskytte muren mod regn. Bedre teglbrænding og glatte maskinsten fra 1860’erne gjorde ubehandlet rød blankmur holdbar mod gaden, mens de billigere gule sten ofte blev gemt i gården. Omkring 1930 vendte billedet: funktionalismen søgte lyse, rene flader i hvid puds eller glat gul blankmur, og under 2. verdenskrigs jernmangel blev teglmuren igen standard.',
+    stages: [
+      { label: 'Puds & kalk', range: [1850, 1885], note: 'Glat, ensfarvet pudset mur i lys grå eller kalkhvid — ofte med enkle bånd.' },
+      { label: 'Rød blankmur', range: [1860, 1915], note: 'Håndstrøgne røde mursten i synligt forbandt med lyse kalkfuger.' },
+      { label: 'Gul mur / hvid puds', range: [1930, 1955], note: 'Lys gul blank mur eller helt glat, lys puds uden dekoration.' },
+    ],
+  },
+  baand: {
+    id: 'baand',
+    name: 'Bånd & pynt',
+    defaultStage: 0,
+    quizPrompt: 'Hvordan er murfladen behandlet?',
+    plain: 'Vandrette bånd og vinduesindfatninger deler 1880’ernes facade op — efter 1915 bliver muren helt nøgen.',
+    trap: 'Fælde: Afbanket stuk og ensfarvet overmaling får mange 1870–80’er-huse til at virke nyere og mere nøgne end de oprindeligt var.',
+    why: 'Fra 1870’erne kunne bygherrer bestille bånd, konsoller, rosetter og vinduesindfatninger direkte fra kataloger i Portland-cement og terracotta, så selv almindelige udlejningsejendomme fik et rigt, klassisk relief. Efter bankkrisen i 1908 og 1. verdenskrig gjorde strammere økonomi og nye arkitekturidealer op med påklistret pynt som både dyr og uærlig. I nyklassicismens storkarréer og 1930’ernes funktionalisme skulle facaden virke alene gennem murværk, proportioner og skarpe vindueshuller.',
+    stages: [
+      { label: 'Bånd & indfatninger', range: [1850, 1915], note: 'Fremspringende pudsbånd mellem etagerne, gule teglfriser og rammer om vinduerne.' },
+      { label: 'Helt glat mur', range: [1930, 1950], note: 'Ingen bånd, ingen konsoller, ingen indfatninger — kun mursten og skarpe vindueshuller.' },
+    ],
+  },
+  vinduer: {
+    id: 'vinduer',
+    name: 'Vinduer',
+    defaultStage: 0,
+    quizPrompt: 'Hvilken vinduestype ser du?',
+    plain: 'Vinduerne udvikler sig fra høje, smalle portrætter til småsprossede skønvirkefelter og brede, liggende bånd.',
+    trap: 'Fælde: Originale rammer er ofte skiftet til moderne termoruder eller falske sprosser — dater i stedet på murhullets form og stikket over det.',
+    why: 'I 1800-tallet satte murværkets bæreevne grænser for, hvor bredt et vindueshul kunne spænde, så facaderne fik høje, smalle dannebrogsvinduer i fast takt. Omkring 1900 vendte småsprossede overrammer tilbage med nationalromantik og skønvirke, inden 1920’ernes nyklassicisme samlede facaden i stramme, ensartede ruder i ét standardformat. Først da jern- og jernbetonbjælker i 1930’erne kunne bære muren over brede spænd, kom de liggende vinduer og hjørnevinduer — hvorefter 2. verdenskrigs jernmangel igen dæmpede bredden.',
+    stages: [
+      { label: 'Dannebrog', range: [1850, 1900], note: 'Høje, smalle tofagede vinduer med kort overramme over høj tværpost.' },
+      { label: 'Småsprossede', range: [1895, 1915], note: 'Skønvirke: tætte små sprosser i de øverste rammer over store ruder forneden.' },
+      { label: 'Nyklassicisme', range: [1915, 1930], note: 'Stramme, ensartede rækker af vinduer med seks eller otte lige store ruder.' },
+      { label: 'Brede & hjørne', range: [1930, 1940], note: 'Brede, liggende trefagede vinduer og hjørnevinduer skåret direkte i muren.' },
+    ],
+  },
+  karnap: {
+    id: 'karnap',
+    name: 'Karnap',
+    defaultStage: 0,
+    quizPrompt: 'Hvilken karnaptype ser du?',
+    plain: 'Et fremspring, der hænger ud over fortovet fra 1. sal og op. Samspillet med stueetagen afslører årtiet.',
+    why: '1856-loven holdt facaderne helt flade i gadelinjen, så de tidligste etagehuse næsten aldrig har karnapper. Først byggeloven af 1889 tillod fremspring ud over fortovet, hvilket udløste en bølge af rigt udsmykkede karnapper i årene omkring århundredskiftet. Efter 1915 trak storkarréerne ofte facaden glat tilbage igen, mens 1920–30’ernes karnapper blev stramme, kasseformede eller kombineret med altan.',
+    stages: [
+      { label: '+ Kvaderpuds', range: [1903, 1907], note: 'Karnap over kvaderpudset stueetage, ofte med kobbertag og småsprossede vinduer.' },
+      { label: 'Blank mur', range: [1905, 1925], note: 'Enklere murstenskarnap direkte i rød eller gul blank mur.' },
+      { label: '+ Støbt sokkel', range: [1920, 1934], note: 'Stram, kasseformet karnap med brede vinduer over støbt betonsokkel.' },
+    ],
+  },
+  altan: {
+    id: 'altan',
+    name: 'Altan',
+    defaultStage: 1,
+    quizPrompt: 'Hvilken altantype ser du?',
+    plain: 'Altanen skifter fra sjældent smedejernsgitter til rækker af hvide funkiskasser og senere indeliggende loggiaer.',
+    why: 'Indtil slutningen af 1920’erne var altaner mod gaden sjældne og mest pynt på udvalgte 1900-talsfacader i let sort smedejern efter 1889-lovens nye regler for fremspring. Det store skifte kom med 1929-brandreglen, som lod bygherrer nøjes med én brandsikker hovedtrappe i stedet for både for- og bagtrappe, hvis hver lejlighed fik redningsaltan. Dermed blev funkisaltaner standard i 1930’erne, og fra 1940’erne blev de ofte trukket delvist ind i facaden som læfyldte loggiaer.',
+    stages: [
+      { label: 'Smedejern', range: [1903, 1908], note: 'Åbent sort smedejernsværn på svungne konsoller — sjældne og tidlige.' },
+      { label: 'Funkis', range: [1930, 1936], note: 'Tætte, hvide pudsede kasser stablet i lodrette søjler på glat gul mur.' },
+      { label: 'Indeliggende', range: [1940, 1960], note: 'Altanen er skåret halvt eller helt ind i facaden med lævægge til siderne.' },
+    ],
+  },
+  taarn: {
+    id: 'taarn',
+    name: 'Tårn & frontspids',
+    defaultStage: 0,
+    quizPrompt: 'Hvilket tag- eller hjørnetræk ser du?',
+    plain: 'Et hjørnetårn med kobberspir eller en muret gavl, der bryder op gennem tagkanten mod himlen.',
+    why: 'Under 1856-loven var gadehjørner og tagkanter strengt reguleret af faste højdegrænser uden plads til spir eller høje prydgavle. Byggeloven af 1889 åbnede for kunstnerisk dispensation til hjørnetårne, kupler, spir og murede frontispicer ved bredere gader — en mulighed, som bygherrerne udnyttede intenst omkring århundredskiftet. Efter bankkrisen i 1908 og skiftet til nyklassicismens rolige tagflader forsvandt tårnene næsten fra den ene dag til den anden.',
+    stages: [
+      { label: 'Hjørnetårn', range: [1898, 1907], note: 'Kuppeltårn eller kobberklædt spir på et gadehjørne — et sikkert århundredskifte-tegn.' },
+      { label: 'Frontspids', range: [1902, 1907], note: 'Muret prydgavl med svungne kamme, der rejser sig midt over hovedfacaden.' },
+    ],
+  },
+  taget: {
+    id: 'taget',
+    name: 'Taget',
+    defaultStage: 0,
+    quizPrompt: 'Hvilken tagtype er dette?',
+    plain: 'Tagets form fortæller direkte, hvilken byggelov huset er rejst under — fra københavnertag til helt fladt tag.',
+    trap: 'Fælde: Mange ældre huse har fået hævet københavnertaget eller påbygget nye tagetager — find den oprindelige hovedgesims for at læse huset rigtigt.',
+    why: '1856-loven krævede en fast 45 graders taghældning, men 1870/71-loven lovliggjorde det brudte københavnertag: et stejlt skiferskørt med kviste under en næsten flad krone i zink eller tagpap, som gav ekstra beboelse inden for højdegrænsen. 1889-loven åbnede for egentlige mansardtage, mens 1915–30’ernes nyklassicisme samlede storkarréerne under store, rolige røde valmtage. I 1930’erne muliggjorde jernbeton og tagpap det helt flade funkistag, før 2. verdenskrigs materialemangel igen bragte sadel- og tegltaget tilbage.',
+    stages: [
+      { label: 'Københavnertag', range: [1870, 1905], note: 'Stejlt skiferskørt med små tagkviste, som slutter i en næsten flad krone i tagpap eller zink.' },
+      { label: 'Mansardtag', range: [1900, 1930], note: 'Knækket tag i to tydelige hældninger — oftest røde tegl forneden og skifer foroven.' },
+      { label: 'Valmtag', range: [1910, 1935], note: 'Stort, roligt rødt tegltag der skråner ned mod alle fire sider uden brandgavle.' },
+      { label: 'Fladt tag', range: [1930, 1940], note: 'Næsten usynligt lavt eller helt fladt tag bag en tynd murkrone.' },
+    ],
+  },
+  skala: {
+    id: 'skala',
+    name: 'Skala & karré',
+    defaultStage: 1,
+    quizPrompt: 'Hvilken bygningsskala ser du?',
+    plain: 'Byens rytme vokser fra lave 3–4 etagers huse og smalle 5-etagers matrikler til hele storkarréer og åbne blokke.',
+    why: 'Da demarkationslinjen faldt i 1852, begyndte brokvartererne som beskedne 3–4 etagers huse på smalle, enkeltstående grunde. 1856-lovens højderegel og stigende grundpriser pressede fra 1870’erne byggeriet op i smalle 5-etagers enkeltejendomme på én opgang med tætte baggårde. Efter bolignøden under 1. verdenskrig og lån fra Statsboligfonden samlede byplanlægningen fra omkring 1915 byggeriet i hele storkarréer omkring grønne fællesgårde — og fra 1930’erne i åbne boligblokke drejet mod solen.',
+    stages: [
+      { label: '3–4 etager', range: [1850, 1879], note: 'Lavere, beskedne etagehuse på 3–4 etager fra brokvarterernes tidligste udbygning.' },
+      { label: '5 etager, én opgang', range: [1875, 1910], note: 'Smalle 5-etagers enkeltejendomme på 6–8 fag klemt tæt mellem forskellige naboer.' },
+      { label: 'Storkarré', range: [1915, 1935], note: 'Én arkitekttegnet boligkarré i samme mursten omkring en stor fælles gård.' },
+      { label: 'Åbne blokke', range: [1930, 1955], note: 'Fritliggende boligstokke med græs og træer imellem, drejet efter eftermiddagssolen.' },
+    ],
+  },
+});
+
+export const SPOT_TRAIT_CATALOG = Object.freeze({
+  sokkel_granit: { id: 'sokkel_granit', label: 'Granitsokkel', family: 'sokkel', trait: 'sokkel', stage: 0 },
+  sokkel_beton: { id: 'sokkel_beton', label: 'Støbt sokkel', family: 'sokkel', trait: 'sokkel', stage: 1 },
+  kvaderpuds: { id: 'kvaderpuds', label: 'Kvaderpuds', family: 'kvaderpuds', trait: 'kvaderpuds', stage: 0 },
+  murflade_puds: { id: 'murflade_puds', label: 'Puds & kalk', family: 'murflade', trait: 'murflade', stage: 0 },
+  murflade_blank: { id: 'murflade_blank', label: 'Blank mur', family: 'murflade', trait: 'murflade', stage: 1 },
+  baand_pynt: { id: 'baand_pynt', label: 'Bånd & pynt', family: 'baand', trait: 'baand', stage: 0 },
+  baand_glat: { id: 'baand_glat', label: 'Helt glat mur', family: 'baand', trait: 'baand', stage: 1 },
+  karnap: { id: 'karnap', label: 'Karnap', family: 'karnap', trait: 'karnap', stage: 0 },
+  altan: { id: 'altan', label: 'Altan', family: 'altan', trait: 'altan', stage: 1 },
+  taarn: { id: 'taarn', label: 'Tårn & spir', family: 'taarn', trait: 'taarn', stage: 0 },
+  frontspids: { id: 'frontspids', label: 'Frontspids', family: 'taarn', trait: 'taarn', stage: 1 },
+  tag_kbh: { id: 'tag_kbh', label: 'Københavnertag', family: 'taget', trait: 'taget', stage: 0 },
+  tag_mansard: { id: 'tag_mansard', label: 'Mansardtag', family: 'taget', trait: 'taget', stage: 1 },
+  tag_valm: { id: 'tag_valm', label: 'Valmtag', family: 'taget', trait: 'taget', stage: 2 },
+  tag_fladt: { id: 'tag_fladt', label: 'Fladt tag', family: 'taget', trait: 'taget', stage: 3 },
+});

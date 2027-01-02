@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bygningsår</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bygningsår">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skaerme.css">
+</head>
+<body>
+<div id="app">
+  <section id="kode" aria-label="Kode"></section>
+  <div id="venter" role="status"><div class="tom-billede"></div><p></p></div>
+  <main hidden>
+    <section id="quiz" class="skaerm" aria-label="Quiz"></section>
+    <section id="kort" class="skaerm" aria-label="Kort"></section>
+    <section id="hus" class="skaerm" aria-label="Bygning"></section>
+    <section id="mine" class="skaerm" aria-label="Mine bygninger"></section>
+    <section id="traek" class="skaerm" aria-label="Træk">
+      <div class="rulle" id="traekliste"></div>
+      <div id="traek-aar"></div>
+    </section>
+    <section id="side" class="skaerm" aria-label="Træk"><div class="rulle"></div><div class="knapper retur"><button type="button" class="hoved">Tilbage til bygningen</button></div></section>
+    <section id="oev" class="skaerm" aria-label="Øvelse"></section>
+  </main>
+  <nav id="faner" aria-label="Faner" hidden>
+    <a href="#quiz">Quiz</a><a href="#kort">Kort</a><a href="#mine">Mine bygninger</a><a href="#traek">Træk</a>
+  </nav>
+  <section id="velkomst" class="skaerm" aria-label="Velkommen"></section>
+</div>
+<script type="module">
+// One file at a time, the ones the others lean on first. If one is lost on the way, the page
+// tries again by itself, twice; an app on the home screen has no reload button.
+const filer = ['udsnit', 'spor', 'data', 'vindue', 'faelles', 'aarstal', 'billede', 'hus', 'aarstalkort', 'kort', 'mine', 'traek', 'oev', 'kode', 'velkomst', 'app'];
+try {
+  for (const f of filer) await import(`./${f}.js`);
+  sessionStorage.removeItem('igen');
+} catch (e) {
+  const n = Number(sessionStorage.getItem('igen') || 0);
+  if (n < 2) { sessionStorage.setItem('igen', n + 1); setTimeout(() => location.reload(), 500 + n * 1500); } else {
+    sessionStorage.removeItem('igen');
+    document.querySelector('#venter').innerHTML = '<div class="tom-billede"></div><p>Siden kunne ikke hentes.</p><button type="button" class="hoved">Prøv igen</button>';
+    document.querySelector('#venter button').onclick = () => location.reload();
+  }
+  throw e;
+}
+</script>
+</body>
+</html>

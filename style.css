@@ -1,0 +1,100 @@
+/* What the screens share. One face, two widths, two weights. Sizes: 12 credits, 13 the
+   measure's figures, 15, 17, 22 and the year. --maling (dodenkop, the red-brown of old
+   window paint) is hers and nothing else: the year she sets, her mark in the answer, her
+   choice, the houses she has dated. Ink is the rest. What is chosen stands in ink and bold,
+   with a bar under it if it is a picture. Black buttons go on. */
+@font-face { font-family: "Special Gothic"; src: url(fonts/special-gothic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: block; }
+:root {
+  --ink: #1b1d1f; --ink2: #53585b; --maling: #6a2830; --rude: #e2e6e8;
+  --flade: #fff; --tom: #e6e8e9; --roert: rgb(27 29 31 / .07); --bleg: #dfe2e4; --understreg: #a9aeb1;
+  --top: env(safe-area-inset-top, 0px); --bund: env(safe-area-inset-bottom, 0px);
+  --kant: 20px; --faner: 49px; --knapper: 66px; --ro: 320ms cubic-bezier(.23, 1, .32, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--flade); overscroll-behavior: none; }
+body { font: 400 17px/25px "Special Gothic", system-ui, sans-serif; color: var(--ink); font-variant-numeric: lining-nums; font-synthesis: none; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; letter-spacing: inherit; }
+button { touch-action: manipulation; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; padding: 0; }
+h1 { font-size: 22px; line-height: 28px; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 17px; line-height: 22px; font-weight: 600; text-wrap: balance; }
+b { font-weight: 600; }
+p { text-wrap: pretty; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+#app { position: relative; height: 100dvh; max-width: 430px; margin: 0 auto; overflow: hidden; background: var(--flade); }
+main { position: absolute; inset: 0 0 calc(var(--faner) + var(--bund)); }
+.skaerm { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: var(--flade); }
+.skaerm.vis { visibility: visible; }
+.rulle { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-top: var(--top); }
+.rulle::-webkit-scrollbar, .bane::-webkit-scrollbar { display: none; }
+
+/* ---- tabs: words alone, the one she is on in ink and weight */
+#faner { position: absolute; inset: auto 0 0; height: calc(var(--faner) + var(--bund)); padding-bottom: var(--bund); display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; background: var(--flade); box-shadow: 0 -1px var(--bleg); z-index: 5; }
+#faner a { display: grid; place-items: center; color: #666c70; }
+#faner a[aria-current] { color: var(--ink); font-weight: 600; }
+#faner a:active { background: var(--roert); }
+
+/* ---- photographs */
+.foto { position: relative; overflow: hidden; background: var(--tom); }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) var(--y, 50%); transform: scale(var(--z, 1)); transform-origin: var(--x, 50%) var(--y, 50%); opacity: 0; -webkit-user-drag: none; pointer-events: none; }
+.foto img.klar { opacity: 1; transition: opacity 150ms linear; }
+.mangler { position: absolute; inset: auto 0 0; z-index: 1; min-height: 44px; padding: 11px var(--kant); font-size: 15px; line-height: 22px; text-align: left; cursor: pointer; }
+.mangler:active { background: var(--roert); }
+.mangler u { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* From the air a house is one among many. A thread hangs from the top of the picture and ends
+   on the one that is meant, where the data says it is. */
+.her { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(27 29 31 / .7); opacity: 0; pointer-events: none; }
+.her::before { content: ""; position: absolute; left: 2.5px; bottom: 6px; width: 1px; height: 100vh; background: #fff; box-shadow: 0 0 0 .5px rgb(27 29 31 / .5); }
+.hentet > .her { opacity: 1; }
+/* A word about waiting, but only when it takes time. */
+.henter:not(.hentet):not(:has(.mangler))::after { content: "Henter billedet"; position: absolute; left: var(--kant); bottom: 14px; font-size: 15px; line-height: 20px; color: var(--ink2); opacity: 0; animation: ord 1ms 900ms forwards; }
+@keyframes ord { to { opacity: 1; } }
+.kredit { font-size: 12px; line-height: 16px; color: var(--ink2); white-space: nowrap; }
+
+/* ---- the window */
+.vindue { display: block; overflow: visible; stroke-linejoin: miter; flex: none; }
+.vindue path { stroke: none; }
+.vindue .trae { fill: #262b2e; }
+.vindue .glas { fill: var(--rude); }
+.vindue .fuge, .vindue .kant { fill: none; stroke: #0a0b0c; stroke-width: .67; }
+
+/* ---- the year control: the number stands on a line, the measure hangs under it */
+.aar { position: relative; touch-action: none; cursor: grab; }
+.aar.i-haand { cursor: grabbing; }
+.aar.svaret { touch-action: auto; cursor: auto; }
+.aar-top { position: relative; display: flex; align-items: flex-end; height: 79px; padding: 0 var(--kant); }
+/* Figures of equal width, so that nothing moves while she pulls; drawn together, because they
+   are made for tables. */
+.tal { margin: 0 0 7px -.085em; font-size: 95px; line-height: 69px; height: 69px; font-stretch: 75%; letter-spacing: -.1em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; color: var(--maling); }
+.svaret .tal { color: var(--ink); }
+.tal.spoerg { height: auto; margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--ink); }
+.maal { position: relative; height: 36px; outline-offset: -2px; }
+.maal canvas { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.viser { position: absolute; left: 50%; top: 0; width: 3px; height: 15px; margin-left: -1.5px; background: var(--maling); }
+.tom .viser, .svaret .viser { visibility: hidden; }
+
+/* ---- buttons and links */
+.knapper { display: flex; align-items: center; gap: 24px; height: var(--knapper); padding: 8px var(--kant) 6px; background: var(--flade); }
+.hoved { margin-left: auto; flex: none; min-width: 148px; height: 52px; padding: 0 20px; background: var(--ink); color: #fff; font-weight: 600; transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+.hoved:active { transform: scale(.97); background: #000; }
+.ikon { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.ikon:active { background: var(--roert); }
+.link { position: relative; font-size: 15px; line-height: 20px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--understreg); }
+.link::after { content: ""; position: absolute; inset: -14px -10px -10px; }
+.link:active { color: var(--ink2); }
+/* The views of a house stand under the picture, to the right. The hit area reaches down, not
+   up: nothing may lie on the picture. */
+.blik { display: flex; flex: none; gap: 16px; }
+.blik button { position: relative; font-size: 15px; line-height: 22px; color: var(--ink2); display: grid; }
+.blik button::before { content: ""; position: absolute; inset: -3px -8px -19px; }
+.blik button::after { content: attr(data-t); font-weight: 600; height: 0; visibility: hidden; overflow: hidden; }
+.blik button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.blik button:active { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { .hoved { transition-duration: 0ms; } }
